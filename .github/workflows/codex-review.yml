@@ -15,3 +15,13 @@ jobs:
                    この PR のコード変更をレビューする。 
                    観点：ロジックエラー、セキュリティ脆弱性、境界条件の漏れ。 
                    問題があれば、直接コードを修正して修復をコミットする。
+            - name: Check PR size 
+              id: pr_size 
+              run: | 
+                CHANGED_FILES=$(git diff --name-only origin/main...HEAD | wc -l) 
+                echo "changed_files=$CHANGED_FILES" >> $GITHUB_OUTPUT 
+                if [ $CHANGED_FILES -gt 20 ]; then 
+                  echo "skip_full_review=true" >> $GITHUB_OUTPUT 
+                else 
+                  echo "skip_full_review=false" >> $GITHUB_OUTPUT 
+                fi
