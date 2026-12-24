@@ -1,0 +1,14 @@
+[[workflows]]
+name = "quick-check"
+description = "クイックコードチェック：レビュー　+ テスト実行　+ 型チェック"
+
+[[workflows.steps]]
+command = "/review"
+
+[[workflows.steps]]
+command = "bash"
+args = { command = "npm test" }
+
+[[workflows.steps]]
+command = "bash"
+args = { command = "npx tsc --noEmit" }

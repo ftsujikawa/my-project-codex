@@ -1,0 +1,17 @@
+name: Codex PR Review
+on: 
+    pull_request: 
+        types: [opened, synchronize] 
+        
+jobs: 
+    review: 
+        runs-on: ubuntu-latest 
+        steps:
+            - uses: actions/checkout@v4 
+            - uses: openai/codex-github-action@v1 
+              with: 
+                  openai_api_key: ${{ secrets.OPENAI_API_KEY }} 
+                  prompt: |
+                   この PR のコード変更をレビューする。 
+                   観点：ロジックエラー、セキュリティ脆弱性、境界条件の漏れ。 
+                   問題があれば、直接コードを修正して修復をコミットする。
