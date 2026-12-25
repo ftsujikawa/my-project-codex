@@ -33,3 +33,25 @@
 ## セキュリティと設定
 
 認証情報、トークン、非公開設定を絶対にコミットしないでください。設定を導入する場合は、サンプル設定ファイルにプレースホルダー値を用意してください。
+
+# Goal
+
+ユーザー認証ロジックを Express ミドルウェアから NestJS Guard に移行する。
+
+# Scope
+
+- src/auth/\*_/_
+- src/controllers/\*_/_.ts (auth 関連の import のみ)
+- test/auth/\*_/_
+
+# Out of Scope
+
+- src/legacy/\*\* (凍結ディレクトリ)
+- migrations/\*\* (DB スキーマ非変更)
+
+# Constraints
+
+- 既存のテストはすべてグリーンを維持
+- public API の URL とレスポンス形は不変
+- ロールバック可能になるよう、旧ミドルウェアは @deprecated で残す
+- セキュリティヘッダ (helmet) の設定は保持

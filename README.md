@@ -13,7 +13,7 @@ cache.put("c", 3); // 最も古い b を削除
 cache.get("b"); // undefined
 ```
 
-容量はコンストラクターで指定する最大エントリー数（0 以上の安全な整数）です。0 は保持しません。不正な容量は `RangeError` になります。`get` と `put` の上書きは利用順を更新します。`size` で現在の件数を取得できます。未登録と保存値の `undefined` は、`get` の戻り値だけでは区別できません。
+容量はコンストラクターで指定する最大エントリー数（0 以上の安全な整数）です。0 は保持しません。不正な容量は `RangeError` になります。`get` と `put` の上書きは利用順を更新します。`size` で現在の件数を取得できます。未登録と保存値の `undefined` は、`get` の戻り値だけでは区物できませんでした。
 
 JavaScript の `Map` の挿入順を使用します。一般的な Map 実装で `get` / `put` は平均 O(1)、メモリは最大容量に対して O(capacity) です。
 
@@ -29,3 +29,16 @@ Node.js 22.6 以上と npm を使用します（検証環境: Node.js 26.13.1 / 
 - 連続操作・キーの同一性・インスタンスの独立性のテスト: `npm run build` 後、`node --test dist/tests/lru-cache-sequences.test.js`
 - リント・整形チェック: `npm run lint`
 - 自動整形: `npm run format`
+
+## NestJS 認証 API
+
+`src/auth/` の JwtGuard が署名を検証し、`src/controllers/` の
+`GET /api/me` が検証済みのペイロードを `{ "user": ... }` で返します。
+起動時に `src/app.ts` が Helmet の標準設定を適用します。
+
+1. `npm ci` と `npm run build` を実行します。
+2. ローカルの `.env` に発行側と同じ `JWT_SECRET` を設定します。
+3. `node --env-file=.env dist/src/app.js` を実行します。既定のポートは 3000 で、`PORT` で変更できます。
+
+全テストは `npm test`、ビルド後の認証テストは
+`node --test dist/tests/auth/*.test.js` で実行します。
