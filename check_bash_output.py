@@ -1,21 +1,36 @@
-import sys, json 
-data = json.loads(sys.stdin.read()) 
-output = data.get("tool_output", "") 
-ERROR_SIGNALS = [ 
-    "Traceback (most recent call last)", 
-    "Error:", 
-    "FATAL:", 
-    "Segmentation fault", 
-    "command not found", 
-    "ModuleNotFoundError", 
-    "Cannot find module" 
-] 
-for signal in ERROR_SIGNALS: 
-    if signal in output: 
-        print(json.dumps({ 
-            "decision": "block", 
-            "reason": f"エラーシグナルを検出: {signal}", 
-            "explanation": "Bash の出力にエラー情報が含まれています。出力を確認してから続行してください。" 
-        })) 
-        sys.exit(0) 
-print(json.dumps({"decision": "allow"}))
+import json
+import sys
+
+data = json.load(sys.stdin)
+
+output = data.get("tool_response", "")
+
+if not isinstance(output, str):
+    output = json.dumps(output, ensure_ascii=False)
+
+ERROR_SIGNALS = [
+    "Traceback (most recent call last)",
+    "Error:",
+    "FATAL:",
+    "Segmentation fault",
+    "command not found",
+    "ModuleNotFoundError",
+    "Cannot find module",
+]
+
+for signal in ERROR_SIGNALS:
+    if signal in output:
+        print(json.dumps({
+            "decision": "block",
+            "reason": f"エラーを検出しました: {signal}",
+            "hookSpecificOutput": {
+                "hookEventName": "PostToolUse",
+                "additionalContext": (
+                    "エラーの原因を調査し、修正してから"
+                    "再実行してください。"
+                ),
+            },
+        }, ensure_ascii=False))
+        sys.exit(0)
+
+print(json.dumps({}))
