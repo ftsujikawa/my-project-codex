@@ -8,3 +8,5 @@ dist/
 
 # Codex generated context
 .codex/context/symbols.json
+
+__pycache__/
