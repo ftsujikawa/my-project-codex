@@ -1,2 +1,10 @@
 node_modules/
 dist/
+
+.vscode/
+.venv/
+
+.env
+
+# Codex generated context
+.codex/context/symbols.json

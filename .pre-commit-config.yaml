@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: build-symbol-index
+        name: Build symbol index
+        entry: python3 scripts/build_symbol_index.py
+        language: system
+        pass_filenames: false
+        always_run: true
