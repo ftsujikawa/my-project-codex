@@ -1,0 +1,16 @@
+{
+    "security": {
+        "type": "object",
+        "properties": {
+            "severity": {
+                "type": "string",
+                "enum": ["low", "medium", "high"]
+            },
+            "description": {
+                "type": "string"
+            }
+        },
+        "required": ["severity", "description"],
+        "additionalProperties": false
+    }
+}

@@ -1,0 +1,33 @@
+name: Codex Security Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - 'src/**'
+      - 'api/**'
+
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: npm install -g @openai/codex
+      - name: Security review
+        env:
+          CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff "origin/$BASE_REF...HEAD" \
+            | codex exec -s read-only \
+                --output-schema .github/codex/security.schema.json \
+                -o /tmp/sec.json \
+                "$(cat .github/codex/security-prompt.md)"
+      - name: Block on high severity
+        run: |
+          high=$(jq '[.comments[] | select(.severity=="high")] | length' /tmp/sec.json)
+          if [ "$high" -gt 0 ]; then
+            echo "::error::High severity security findings: $high"
+            exit 1
+          fi
