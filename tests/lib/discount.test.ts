@@ -1,5 +1,5 @@
 import { describe, expect, test } from "@jest/globals";
-import { applyDiscount } from "./discount.js";
+import { applyDiscount } from "../../src/lib/discount.js";
 
 describe("applyDiscount", () => {
   describe("WELCOME10 は10%引き後に小数点以下を切り捨てる", () => {

@@ -12,7 +12,7 @@
     "test": "npm run test:discount && node --test dist/tests/*.test.js dist/tests/auth/*.test.js",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "test:discount": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath dist/src/lib/discount.test.js"
+    "test:discount": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath dist/tests/lib/discount.test.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.8",
@@ -38,7 +38,7 @@
   "jest": {
     "transform": {},
     "roots": [
-      "<rootDir>/dist/src"
+      "<rootDir>/dist/tests/lib"
     ]
   }
 }

@@ -45,6 +45,6 @@ Node.js 22.6 以上と npm を使用します（検証環境: Node.js 26.13.1 / 
 
 ## 割引の単体テスト
 
-`npm ci` 後、`npm run test:discount` で `src/lib/discount.test.ts` をビルドし、Jest で実行します。
+`npm ci` 後、`npm run test:discount` で `tests/lib/discount.test.ts` をビルドし、Jest で実行します。
 特定の分岐だけを実行するには `npm run test:discount -- -t WELCOME10` を使います。
 `npm test` は割引テストと既存の Node.js テストを順に実行します。
