@@ -9,15 +9,19 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test dist/tests/*.test.js dist/tests/auth/*.test.js",
+    "test": "npm run test:discount && node --test dist/tests/*.test.js dist/tests/auth/*.test.js",
     "lint": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "test:discount": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath dist/tests/lib/discount.test.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.8",
+    "@jest/globals": "^30.5.2",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "22.10.2",
+    "jest": "^30.5.2",
+    "ts-morph": "^29.1.0",
     "typescript": "5.7.3"
   },
   "dependencies": {
@@ -30,5 +34,11 @@
     "openai": "^7.82.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
+  },
+  "jest": {
+    "transform": {},
+    "roots": [
+      "<rootDir>/dist/tests/lib"
+    ]
   }
 }
